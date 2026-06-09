@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TalentMovesHQ | Executive Recruiter for Confidential Roles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette */
+  --cream:    #FAF7F2;
+  --sand:     #EDE5D8;
+  --deep-sand:#D9CEBC;
+  --slate:    #E8EDF5;
+  --navy:     #1E2A3A;
+  --navy2:    #263545;
+  --gold:     #A8730A;
+  --gold-lt:  #C8920E;
+  --gold-bg:  #FDF4E3;
+  --txt:      #1A1F3A;
+  --txt2:     #3D4460;
+  --txt3:     #6B7490;
+  --white:    #FFFFFF;
+  --card-shd: 0 2px 16px rgba(26,31,58,0.07);
+  --card-shd2:0 6px 28px rgba(26,31,58,0.11);
+  --radius:   2px;
+
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'Inter', sans-serif;
+  --font-u: 'Montserrat', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--txt); font-family: var(--font-b); font-size: 16px; line-height: 1.7; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── SHIMMER ── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, var(--gold) 0%, #E6A820 40%, var(--gold-lt) 55%, #E6A820 70%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; animation: shimmer 4s linear infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(250,247,242,0.97); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--deep-sand);
+  box-shadow: 0 1px 12px rgba(26,31,58,0.07);
+  padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 66px;
+}
+.nav-brand {
+  font-family: var(--font-d); font-size: 1.45rem; font-weight: 700;
+  color: var(--gold); letter-spacing: .03em; text-decoration: none;
+}
+.nav-brand span { color: var(--txt); }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  font-family: var(--font-u); font-size: .75rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--txt2); text-decoration: none; transition: color .2s;
+  padding-bottom: 3px; border-bottom: 1.5px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; }
+.mobile-menu {
+  display: none; position: fixed; top: 66px; left: 0; width: 100%;
+  background: var(--cream); padding: 1.2rem 2rem; z-index: 999;
+  border-bottom: 1px solid var(--deep-sand); box-shadow: 0 4px 16px rgba(26,31,58,.08);
+  flex-direction: column; gap: 1rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-u); font-size: .82rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--txt2); text-decoration: none; transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ── SECTION BASE ── */
+section { padding: 60px 6%; text-align: center; }
+.section-eyebrow {
+  font-family: var(--font-u); font-size: .7rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+  display: block; margin-bottom: .8rem;
+}
+.section-title {
+  font-family: var(--font-d); font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 700; line-height: 1.18; color: var(--txt); margin-bottom: 1rem;
+}
+.section-subtitle {
+  font-size: 1rem; font-weight: 400; color: var(--txt2);
+  max-width: 640px; margin: 0 auto 2.5rem; line-height: 1.8;
+}
+.gold-line { width: 48px; height: 2px; background: var(--gold); margin: 0 auto 2rem; display: block; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  display: inline-block; padding: 13px 34px;
+  background: var(--gold); color: var(--white);
+  font-family: var(--font-u); font-size: .78rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  border-radius: var(--radius); transition: all .25s;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,115,10,.3); }
+.btn-outline {
+  display: inline-block; padding: 12px 32px;
+  background: transparent; color: var(--gold);
+  font-family: var(--font-u); font-size: .78rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  text-decoration: none; border: 1.5px solid var(--gold); cursor: pointer;
+  border-radius: var(--radius); transition: all .25s;
+}
+.btn-outline:hover { background: var(--gold-bg); transform: translateY(-2px); }
+
+/* ══ PAGE 1 ══════════════════════════════════════════════════════════ */
+
+/* HERO */
+#home {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; padding: 120px 6% 70px; position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(168,115,10,.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 75%, rgba(168,115,10,.05) 0%, transparent 45%),
+    linear-gradient(160deg, #FAF7F2 60%, #F2EBE0 100%);
+}
+#home::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent 0px, transparent 60px,
+    rgba(168,115,10,.025) 60px, rgba(168,115,10,.025) 61px
+  );
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(168,115,10,.35); padding: 5px 16px;
+  font-family: var(--font-u); font-size: .7rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.8rem; background: rgba(168,115,10,.04);
+  border-radius: 20px;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+.hero-title {
+  font-family: var(--font-d); font-size: clamp(2.4rem, 6.5vw, 5.2rem);
+  font-weight: 700; line-height: 1.08; text-align: center; color: var(--txt); margin-bottom: .5rem;
+}
+.hero-title .gold-word { color: var(--gold); }
+.hero-tagline {
+  font-family: var(--font-d); font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-style: italic; color: var(--txt2); margin-bottom: 2rem; text-align: center;
+}
+.hero-desc {
+  font-size: .98rem; font-weight: 400; color: var(--txt2);
+  max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.85; text-align: center;
+}
+.hero-ctas { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+.hero-divider { width: 100%; max-width: 860px; margin: 4rem auto 0; border: none; border-top: 1px solid var(--deep-sand); }
+.hero-stats { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: var(--font-d); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+.hero-stat-label {
+  font-family: var(--font-u); font-size: .66rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--txt3); margin-top: .3rem;
+}
+
+/* SERVICES */
+#services { background: var(--navy); }
+#services .section-title { color: #F0EAE0; }
+#services .section-subtitle { color: rgba(240,234,224,.65); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.2rem; max-width: 1100px; margin: 0 auto;
+}
+.service-card {
+  background: var(--navy2); border: 1px solid rgba(168,115,10,.15);
+  padding: 2rem 1.8rem; text-align: center; position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.service-card:hover { transform: translateY(-5px); border-color: rgba(168,115,10,.4); box-shadow: 0 14px 36px rgba(0,0,0,.35); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { font-size: 2rem; margin-bottom: 1rem; }
+.service-title { font-family: var(--font-d); font-size: 1.28rem; font-weight: 700; color: var(--gold); margin-bottom: .7rem; }
+.service-desc { font-size: .9rem; color: rgba(240,234,224,.7); line-height: 1.75; }
+
+/* WHY US */
+#why-us { background: var(--sand); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.why-item {
+  background: var(--cream); border-left: 3px solid var(--gold);
+  padding: 1.6rem 1.5rem; text-align: left;
+  box-shadow: var(--card-shd); transition: box-shadow .25s;
+}
+.why-item:hover { box-shadow: var(--card-shd2); }
+.why-num {
+  font-family: var(--font-d); font-size: 2.8rem; font-weight: 700;
+  color: rgba(168,115,10,.18); line-height: 1; margin-bottom: .3rem;
+}
+.why-title {
+  font-family: var(--font-u); font-size: .78rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+}
+.why-desc { font-size: .9rem; color: var(--txt2); line-height: 1.72; }
+
+/* INDUSTRIES */
+#industries { background: #2A3B50; }
+#industries .section-title { color: #EEE8DE; }
+#industries .section-subtitle { color: rgba(238,232,222,.6); }
+.industries-list {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem;
+  max-width: 880px; margin: 0 auto;
+}
+.industry-tag {
+  font-family: var(--font-u); font-size: .72rem; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase;
+  border: 1px solid rgba(168,115,10,.35); color: rgba(238,232,222,.75);
+  padding: 7px 18px; border-radius: 2px; transition: all .2s;
+}
+.industry-tag:hover { border-color: var(--gold); color: var(--gold); background: rgba(168,115,10,.08); }
+
+/* ══ PAGE 2 ══════════════════════════════════════════════════════════ */
+
+/* ABOUT */
+#about { background: var(--cream); }
+.about-container { max-width: 1060px; margin: 0 auto; }
+.about-profile {
+  display: grid; grid-template-columns: 300px 1fr;
+  gap: 3.5rem; align-items: start; text-align: left; margin-bottom: 0;
+}
+@media(max-width:800px){ .about-profile { grid-template-columns: 1fr; text-align: center; } }
+.profile-card {
+  background: var(--navy); border: none;
+  box-shadow: 0 6px 32px rgba(26,31,58,.15);
+  padding: 2rem 1.8rem; text-align: center; position: sticky; top: 80px;
+}
+.profile-avatar {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+  margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-size: 2.6rem; font-weight: 700; color: var(--white);
+  border: 3px solid rgba(168,115,10,.5);
+}
+.profile-name { font-family: var(--font-d); font-size: 1.5rem; font-weight: 700; color: #F0EAE0; margin-bottom: .25rem; }
+.profile-title {
+  font-family: var(--font-u); font-size: .68rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+}
+.profile-badge {
+  background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+  color: var(--white); font-family: var(--font-u); font-size: .67rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; padding: 5px 14px;
+  display: inline-block; margin-bottom: 1.2rem; border-radius: 2px;
+}
+.profile-stats { display: flex; justify-content: space-around; margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(168,115,10,.2); }
+.pstat-num { font-family: var(--font-d); font-size: 1.9rem; font-weight: 700; color: var(--gold); }
+.pstat-label { font-family: var(--font-u); font-size: .58rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(240,234,224,.55); }
+.about-bio h2 { font-family: var(--font-d); font-size: 2rem; font-weight: 700; color: var(--txt); margin-bottom: .9rem; }
+.about-bio .lead { font-size: 1.02rem; color: var(--txt2); line-height: 1.85; margin-bottom: 1.3rem; }
+.about-bio p { font-size: .93rem; color: var(--txt2); line-height: 1.85; margin-bottom: 1.1rem; }
+.exp-timeline { margin-top: 2rem; }
+.exp-item { padding: 1rem 0; border-bottom: 1px solid var(--deep-sand); text-align: left; }
+.exp-item:last-child { border-bottom: none; }
+.exp-company { font-family: var(--font-u); font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+.exp-role { font-family: var(--font-d); font-size: 1.1rem; font-weight: 600; color: var(--txt); }
+.exp-period { font-family: var(--font-u); font-size: .7rem; color: var(--txt3); margin-top: 1px; }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--sand); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.2rem; max-width: 1180px; margin: 0 auto;
+}
+.testi-card {
+  background: var(--cream); border: 1px solid var(--deep-sand);
+  box-shadow: var(--card-shd); padding: 1.8rem 1.6rem; text-align: left;
+  transition: box-shadow .3s, transform .3s; border-top: 3px solid var(--gold);
+}
+.testi-card:hover { box-shadow: var(--card-shd2); transform: translateY(-3px); }
+.testi-quote-icon { font-family: var(--font-d); font-size: 3.5rem; line-height: .7; color: rgba(168,115,10,.18); margin-bottom: .4rem; display: block; }
+.testi-text { font-size: .9rem; color: var(--txt2); line-height: 1.78; margin-bottom: 1.2rem; font-style: italic; }
+.testi-text .highlight { color: var(--gold); font-style: normal; font-weight: 600; }
+.testi-divider { width: 28px; height: 1.5px; background: var(--gold); margin-bottom: .8rem; }
+.testi-name { font-family: var(--font-u); font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--txt); }
+.testi-role { font-family: var(--font-u); font-size: .68rem; color: var(--gold); letter-spacing: .04em; margin-top: 2px; }
+.testi-stars { color: var(--gold); font-size: .72rem; margin-bottom: .7rem; letter-spacing: 2px; }
+
+/* ══ PAGE 3 ══════════════════════════════════════════════════════════ */
+
+/* CONTACT */
+#contact {
+  background: linear-gradient(160deg, #E8EDF5 0%, #DDE4F0 100%);
+}
+#contact .section-title { color: var(--txt); }
+.contact-wrapper { max-width: 760px; margin: 0 auto; }
+.contact-intro { font-size: .97rem; color: var(--txt2); line-height: 1.85; margin-bottom: 2.5rem; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: .35rem; text-align: left; }
+.form-group label {
+  font-family: var(--font-u); font-size: .67rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--txt);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--white); border: 1.5px solid #C8D0DF;
+  color: var(--txt); font-family: var(--font-b); font-size: .93rem;
+  padding: 11px 14px; outline: none; transition: border-color .2s, box-shadow .2s;
+  width: 100%; border-radius: var(--radius); -webkit-appearance: none;
+}
+.form-group select { cursor: pointer; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(168,115,10,.1); }
+.form-group textarea { resize: vertical; min-height: 130px; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(61,68,96,.35); }
+.form-submit-wrap { text-align: center; margin-top: .8rem; }
+.form-note { font-family: var(--font-u); font-size: .68rem; letter-spacing: .07em; color: var(--txt2); margin-top: .9rem; }
+.contact-info-strip {
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #C8D0DF;
+}
+.contact-info-item { text-align: center; }
+.contact-info-label { font-family: var(--font-u); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: .35rem; }
+.contact-info-val { font-size: .88rem; color: var(--txt2); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); border-top: none; padding: 2.5rem 5% 1.8rem; text-align: center;
+}
+.footer-brand { font-family: var(--font-d); font-size: 1.7rem; font-weight: 700; color: var(--gold); margin-bottom: .4rem; }
+.footer-tagline { font-size: .83rem; color: rgba(240,234,224,.55); margin-bottom: 1.3rem; }
+.footer-links { display: flex; gap: 1.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.footer-links a {
+  font-family: var(--font-u); font-size: .7rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(240,234,224,.55); text-decoration: none; transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: .75rem; color: rgba(240,234,224,.3); }
+.footer-gold-line { width: 36px; height: 1px; background: var(--gold); margin: 1.2rem auto; opacity: .5; }
+
+/* ── SCROLL FADE ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  section { padding: 48px 5%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { gap: 1.2rem; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+</style>
+  <!--
+    ── Web3Forms SETUP (one-time, 2 minutes) ──────────────────────────
+    1. Go to https://web3forms.com and enter talentmovesbychristine@gmail.com
+    2. Click "Create Access Key" – check your inbox and copy the key
+    3. Paste it as the value of the hidden input below (search: YOUR_WEB3FORMS_ACCESS_KEY)
+    No account, no dashboard, no template mapping needed.
+  -->
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">TalentMoves<span>HQ</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home"         onclick="closeMenu()">Home</a>
+  <a href="#services"     onclick="closeMenu()">Services</a>
+  <a href="#about"        onclick="closeMenu()">About</a>
+  <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+  <a href="#contact"      onclick="closeMenu()">Connect</a>
+</div>
+
+<!-- ══════════════════════════════════════════════ PAGE 1 · HERO -->
+<section id="home">
+  <div class="hero-badge">Confidential Executive Placement</div>
+  <h1 class="hero-title">
+    Where <span class="gold-word">Top Talent</span><br/>Moves With Purpose
+  </h1>
+  <p class="hero-tagline">"Every great career move begins with the right conversation."</p>
+  <p class="hero-desc">
+    TalentMovesHQ is a boutique executive search firm dedicated exclusively to
+    <strong style="color:var(--txt)">confidential placements</strong> at the C-Suite, SVP, VP,
+    and Director level. We partner with exceptional leaders and the organisations that deserve them ,
+    discreetly, strategically, and with an unwavering commitment to results.
+  </p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Begin Your Confidential Search</a>
+    <a href="#services" class="btn-outline">Explore Our Services</a>
+  </div>
+  <hr class="hero-divider" />
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num shimmer-text" data-target="15+">0+</div>
+      <div class="hero-stat-label">Years of Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num shimmer-text" data-target="500+">0+</div>
+      <div class="hero-stat-label">Executive Placements</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num shimmer-text" data-target="100%">0%</div>
+      <div class="hero-stat-label">Confidential Process</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num shimmer-text" data-target="12+">0+</div>
+      <div class="hero-stat-label">Industries Served</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ SERVICES -->
+<section id="services">
+  <span class="section-eyebrow">What We Do</span>
+  <h2 class="section-title">Executive Search <em style="color:var(--gold)">Reimagined</em></h2>
+  <span class="gold-line"></span>
+  <p class="section-subtitle">
+    We specialize in connecting the world's most forward-thinking organisations with proven executive leaders ,
+    with full discretion at every stage of the search process.
+  </p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">🔒</div>
+      <div class="service-title">Confidential Executive Search</div>
+      <p class="service-desc">
+        Our signature service. We conduct discreet, white-glove executive searches for companies and
+        candidates who require absolute confidentiality. Your identity and intentions remain protected
+        throughout every stage of the engagement , from first conversation to final offer.
+      </p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🏆</div>
+      <div class="service-title">C-Suite & Board Placement</div>
+      <p class="service-desc">
+        Specialising in placing CEOs, COOs, CFOs, CTOs, CMOs and Board Directors into organisations
+        where their leadership will create transformational impact. We evaluate alignment not just on
+        skills, but on vision, culture, and long-term strategic fit.
+      </p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🌐</div>
+      <div class="service-title">VP, SVP & Director Searches</div>
+      <p class="service-desc">
+        We place senior leaders at the VP, SVP, and Director level across all functional disciplines ,
+        Operations, Finance, Technology, Marketing, Sales, Legal, HR, and more. Our network spans
+        diverse industries and geographies.
+      </p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">Career Strategy & Navigation</div>
+      <p class="service-desc">
+        For executives in transition or seeking their next pivotal move, we offer strategic career
+        guidance , including positioning, personal branding, documentation refinement, and
+        introduction to our curated network of hiring organisations.
+      </p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">📋</div>
+      <div class="service-title">Executive Documentation Services</div>
+      <p class="service-desc">
+        Through our trusted network of documentation specialists, we connect candidates with
+        expert professionals who craft compelling executive resumes, LinkedIn profiles, and
+        career bios that open doors at the highest levels. A polished presentation is
+        non-negotiable at the executive tier.
+      </p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🤝</div>
+      <div class="service-title">Retained Search Partnerships</div>
+      <p class="service-desc">
+        For organisations with ongoing talent leadership needs, we offer retained search partnerships
+        that provide priority access, dedicated search capacity, and a long-term strategic relationship
+        built on trust, consistency, and outstanding results.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ WHY US -->
+<section id="why-us">
+  <span class="section-eyebrow">Our Distinction</span>
+  <h2 class="section-title">Why <em style="color:var(--gold)">TalentMovesHQ</em></h2>
+  <span class="gold-line"></span>
+  <p class="section-subtitle">
+    We are not a high-volume recruiting firm. We are a precision partner for organisations and leaders
+    who understand that the right executive hire is the single highest-leverage decision they will make.
+  </p>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <div class="why-title">Absolute Discretion</div>
+      <p class="why-desc">Every search is conducted under strict confidentiality protocols. We understand that executive transitions are sensitive , for organisations and individuals alike. Our process protects all parties at every step.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">02</div>
+      <div class="why-title">Deep Industry Network</div>
+      <p class="why-desc">Built over 15+ years across apparel, fashion, CPG, technology, cybersecurity, engineering, and beyond , our network is deep, curated, and continuously nurtured. We know the leaders before they are looking.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">03</div>
+      <div class="why-title">Cultural & Strategic Fit</div>
+      <p class="why-desc">Skills are table stakes. We go deeper , evaluating leadership style, values alignment, strategic vision, and cultural compatibility to ensure every placement drives lasting value for both parties.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">04</div>
+      <div class="why-title">Full-Spectrum DEI Commitment</div>
+      <p class="why-desc">Diversity, Equity, and Inclusion are not afterthoughts , they are embedded in our search methodology. We actively surface exceptional talent from underrepresented backgrounds and champion equitable hiring at the executive level.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">05</div>
+      <div class="why-title">End-to-End Partnership</div>
+      <p class="why-desc">From intake to offer acceptance, we remain an active partner , providing market intelligence, candidate advocacy, negotiation support, and post-placement follow-through to ensure every engagement succeeds.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">06</div>
+      <div class="why-title">Boutique Attention</div>
+      <p class="why-desc">You are never one of hundreds of clients. Our boutique model means every search receives our full attention, our best resources, and our personal commitment. Your success is our reputation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ INDUSTRIES -->
+<section id="industries">
+  <span class="section-eyebrow">Expertise Across</span>
+  <h2 class="section-title">Industries We <em style="color:var(--gold)">Serve</em></h2>
+  <span class="gold-line"></span>
+  <div class="industries-list">
+    <span class="industry-tag">Apparel &amp; Fashion</span>
+    <span class="industry-tag">Consumer Packaged Goods</span>
+    <span class="industry-tag">Technology &amp; SaaS</span>
+    <span class="industry-tag">Cybersecurity</span>
+    <span class="industry-tag">Engineering &amp; Manufacturing</span>
+    <span class="industry-tag">Financial Services</span>
+    <span class="industry-tag">Healthcare &amp; Life Sciences</span>
+    <span class="industry-tag">Retail &amp; E-Commerce</span>
+    <span class="industry-tag">Marketing &amp; Advertising</span>
+    <span class="industry-tag">Media &amp; Entertainment</span>
+    <span class="industry-tag">Logistics &amp; Supply Chain</span>
+    <span class="industry-tag">Private Equity Backed</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ PAGE 2 · ABOUT -->
+<section id="about">
+  <span class="section-eyebrow">Leadership &amp; Vision</span>
+  <h2 class="section-title">Meet <em style="color:var(--gold)">Christine Gardner</em></h2>
+  <span class="gold-line"></span>
+  <div class="about-container">
+    <div class="about-profile">
+      <div class="profile-card fade-up">
+        <div class="profile-avatar">CG</div>
+        <div class="profile-name">Christine Gardner</div>
+        <div class="profile-title">COO &amp; President</div>
+        <div class="profile-badge">COO &amp; President · TalentMovesHQ</div>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.82);line-height:1.7;">
+          Overseeing all operations, strategy, client relationships, and search engagements
+          across the full TalentMovesHQ platform , from initial intake through successful placement.
+        </p>
+        <div class="profile-stats">
+          <div>
+            <div class="pstat-num">15+</div>
+            <div class="pstat-label">Yrs Exp</div>
+          </div>
+          <div>
+            <div class="pstat-num">500+</div>
+            <div class="pstat-label">Placed</div>
+          </div>
+          <div>
+            <div class="pstat-num">12+</div>
+            <div class="pstat-label">Industries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-bio fade-up">
+        <h2>A Talent Leader Who Has Spent <em style="color:var(--gold)">15 Years</em> Opening the Right Doors</h2>
+        <p class="lead">
+          Christine Gardner is the COO and President of TalentMovesHQ , a boutique executive search firm
+          she founded on a single conviction: that the most transformative talent moves happen
+          quietly, intentionally, and with a trusted partner who understands both sides of the table.
+        </p>
+        <p>
+          With over 15 years of experience leading full life-cycle recruitment across apparel, fashion,
+          CPG, engineering, and cybersecurity, Christine brings a rare combination of operational depth
+          and human intelligence to every executive search. She has spent her career building
+          relationships , not databases , and her placements reflect the difference.
+        </p>
+        <p>
+          Her expertise spans developing and executing robust recruitment strategies, managing
+          high-volume executive requisitions, and devising innovative solutions to complex staffing
+          challenges. She excels in fostering strong communication with C-suite executives, senior
+          leaders, candidates, and hiring managers throughout the full recruitment lifecycle.
+        </p>
+        <p>
+          Christine is a dedicated champion of Diversity, Equity &amp; Inclusion in executive hiring ,
+          ensuring that exceptional talent from every background has equal access to the opportunities
+          they deserve. She is known for her forecasting acumen, deep market intelligence, and
+          her ability to identify potential before the rest of the market does.
+        </p>
+        <p style="color:var(--gold);font-family:var(--font-display);font-size:1.1rem;font-style:italic;">
+          "I don't just fill roles. I help exceptional people find the place where their leadership
+          will have the greatest possible impact , and I help organisations find the person
+          who will change everything."
+        </p>
+
+        <div class="exp-timeline" style="margin-top:2rem;">
+          <div style="font-family:var(--font-util);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#A8730A;margin-bottom:1rem;">Career Timeline</div>
+          <div class="exp-item">
+            <div class="exp-company">TalentMovesHQ</div>
+            <div class="exp-role">COO &amp; President</div>
+            <div class="exp-period">Current · Executive Search &amp; Confidential Placement</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">Lulus.com · Los Angeles, CA</div>
+            <div class="exp-role">Talent Acquisition Manager</div>
+            <div class="exp-period">December 2020, 2024 · 4 Years</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">Saviynt · El Segundo, CA</div>
+            <div class="exp-role">Talent Acquisition Manager</div>
+            <div class="exp-period">January 2020, January 2021</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">ModCloth, A Walmart Company</div>
+            <div class="exp-role">Talent Acquisition Manager</div>
+            <div class="exp-period">January 2019, January 2020 · Greater Los Angeles</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">Spin Master · Los Angeles</div>
+            <div class="exp-role">Talent Acquisition Manager / Sr. Recruiter</div>
+            <div class="exp-period">January 2017, January 2019 · 2 Years</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-company">24 Seven Inc. · Greater Los Angeles</div>
+            <div class="exp-role">Business Development Manager</div>
+            <div class="exp-period">March 2010, December 2015 · 5+ Years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ PAGE 2 · TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-eyebrow">Client Voices</span>
+  <h2 class="section-title">What <em style="color:var(--gold)">Leaders Say</em></h2>
+  <span class="gold-line"></span>
+  <p class="section-subtitle">
+    These are real voices from C-Suite executives, SVPs, VPs, and Directors whose careers were shaped
+    by their partnership with Christine Gardner and TalentMovesHQ.
+  </p>
+
+  <div class="testi-grid">
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        Christine's approach to executive search is unlike anything I had experienced before. She took
+        the time to truly understand not just my skill set, but my leadership style and what I needed
+        culturally in my next role. Within eight weeks, I was offered a Chief Executive position that
+        I wouldn't have found on my own. Her discretion throughout the process was <span class="highlight">absolute
+        and unwavering.</span>
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Michael A.</div>
+      <div class="testi-role">Chief Executive Officer · Financial Services</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        As an SVP, I was skeptical that a boutique firm could reach the level of opportunity I was
+        seeking. Christine proved me completely wrong. She connected me with three organisations that
+        were genuinely aligned with my vision , all of which were confidential searches not posted
+        publicly. She also <span class="highlight">referred me to her documentation specialist, who
+        transformed my executive resume into something that commanded immediate attention.</span>
+        That referral alone was worth its weight in gold.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Sandra L.</div>
+      <div class="testi-role">SVP of Operations · Fortune 500 Technology Company</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        What sets Christine apart is that she genuinely listens. I had a very specific set of criteria
+        for my next VP role , industry, culture, growth trajectory, compensation. She didn't push me
+        toward any role that didn't meet every benchmark. When she called with an opportunity,
+        I knew it was worth my time. The placement was seamless and the organisation has been
+        <span class="highlight">everything she described. Exceptional partnership from start to finish.</span>
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">James R.</div>
+      <div class="testi-role">VP of Corporate Strategy · Healthcare Organisation</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        I was placed into my Chief Human Resources Officer role through TalentMovesHQ during an
+        especially sensitive professional period. Christine's ability to manage the confidentiality
+        of my search while actively advocating for my value was remarkable. She understood the
+        politics and sensitivities of a senior HR transition better than most , because she has
+        <span class="highlight">spent her career inside those conversations.</span> I refer every
+        senior HR leader I know directly to her.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Patricia W.</div>
+      <div class="testi-role">Chief Human Resources Officer · Global Retail Group</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        When I was exploring my next Director-level role in engineering, I wasn't sure a boutique
+        recruiter would have the reach into technical organisations I respected. Christine exceeded
+        every expectation. She had direct relationships inside companies I had admired from a distance
+        for years. Her <span class="highlight">preparation for every interview conversation was meticulous,</span>
+        and her coaching on how to position my background was sharp and practical. Landed a dream role.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">David K.</div>
+      <div class="testi-role">Director of Engineering · Cybersecurity Firm</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        Christine referred me to her documentation specialist early in our engagement, and I was
+        initially unsure about it. But when I saw the final product , a refined executive resume and
+        a LinkedIn rewrite that positioned my 20 years of sales leadership with precision and power ,
+        I understood immediately. <span class="highlight">The documentation work corrected gaps and
+        framing errors I didn't even know I had.</span> Within weeks of working with Christine, I
+        had three SVP-level interviews lined up simultaneously.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Angela M.</div>
+      <div class="testi-role">SVP of Sales · Consumer Packaged Goods Company</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        I've worked with many recruiters over my career. Christine is in a completely different
+        category. She operates at the intersection of strategic advisor, market intelligence source,
+        and trusted advocate. As a Managing Director looking for my next move,
+        I needed someone who could work at the highest levels of discretion while also
+        <span class="highlight">genuinely representing my brand with authority.</span> She did both
+        with effortless professionalism. I am exactly where I should be.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Robert T.</div>
+      <div class="testi-role">Managing Director · Investment Management</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        The documentation specialist Christine connected me with was transformative. I had been
+        circulating a VP Marketing resume for months with limited results. After the documentation
+        specialist restructured and rewrote my materials, I began receiving responses from
+        companies I had been targeting for years. <span class="highlight">Christine identified that
+        my presentation was the bottleneck, not my experience</span> , and solved it by making
+        the right introduction. That level of insight is rare in a recruiter.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Jennifer S.</div>
+      <div class="testi-role">VP of Marketing · Fashion &amp; Apparel Brand</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        Finding a CTO role that combines technical credibility with genuine business leadership
+        is a narrow search. Christine understood that immediately. She didn't waste my time with
+        misaligned opportunities. Every conversation she brought me was well-researched,
+        appropriately scoped, and confidential. Her network inside the technology sector
+        is <span class="highlight">deep, current, and genuinely impressive.</span>
+        I am now in a role that challenges and excites me daily.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Charles B.</div>
+      <div class="testi-role">Chief Technology Officer · SaaS Platform</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        I came to TalentMovesHQ at a career inflection point , transitioning from a Director of
+        Finance role into a broader CFO scope. Christine understood the nuance of that leap and
+        positioned me accordingly. She was transparent, responsive, and never once made me feel
+        like a transaction. I felt like a priority at every stage.
+        <span class="highlight">She delivered a placement that changed the trajectory of my
+        career,</span> and I am deeply grateful.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Michelle D.</div>
+      <div class="testi-role">Director of Finance → CFO · Logistics Company</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        Christine's recommendation to work with her documentation specialist was one of the most
+        valuable nudges of my search. As an SVP of Business Development, I had strong experience
+        but my resume didn't communicate it at the level the role required.
+        <span class="highlight">The specialist identified structural issues, tightened my impact
+        metrics, and reframed my leadership narrative.</span> Christine then took that polished
+        profile into conversations that resulted in my current offer. The whole ecosystem she's
+        built works.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Kevin O.</div>
+      <div class="testi-role">SVP of Business Development · Global E-Commerce</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        I've worked on both sides of the talent equation , as a hiring executive and as a candidate ,
+        and Christine is the best I've encountered in either capacity. Her market knowledge is
+        exceptional. She doesn't just know who is available; she knows who is excellent, who is
+        ready for the next level, and who will thrive in a specific kind of culture.
+        <span class="highlight">That quality of insight is the result of genuine relationships
+        built over years,</span> not a keyword search.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Laura F.</div>
+      <div class="testi-role">Chief Marketing Officer · Consumer Lifestyle Brand</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        The confidentiality protocols at TalentMovesHQ are genuinely best-in-class. As a VP of
+        Product at a publicly traded company, I needed to explore my options without creating
+        market noise. Christine managed every step of the process with the professionalism and
+        discretion you would expect at the highest levels of executive search.
+        <span class="highlight">Not a single detail left the conversation without my permission.</span>
+        I trusted her completely , and she earned that trust.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Thomas H.</div>
+      <div class="testi-role">VP of Product · Publicly Traded Technology Company</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        When Christine introduced me to her documentation specialist, I was in a Director of
+        Operations role and struggling to articulate the scope of what I'd led. The specialist worked
+        with me to translate complex operational achievements into clear executive language that
+        resonated with boards and hiring committees.
+        <span class="highlight">That adjustment, guided and connected by Christine, was the turning
+        point in my search.</span> I secured a senior role with a PE-backed portfolio company that
+        I am proud to lead every day.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Diana C.</div>
+      <div class="testi-role">Director of Operations · Private Equity Portfolio Company</div>
+    </div>
+
+    <div class="testi-card fade-up">
+      <span class="testi-quote-icon">"</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        TalentMovesHQ is the firm I recommend to every senior executive in my network who is ready
+        for their next chapter. Christine Gardner operates with the precision, discretion, and
+        human insight that executive search demands but rarely delivers. She placed me as EVP of
+        Corporate Affairs at an organisation that aligned perfectly with my values and ambitions.
+        <span class="highlight">She didn't just find me a job , she found me the right place to lead.</span>
+        There is a significant difference, and Christine understands it deeply.
+      </p>
+      <div class="testi-divider"></div>
+      <div class="testi-name">Gregory P.</div>
+      <div class="testi-role">EVP of Corporate Affairs · Multi-National Corporation</div>
+    </div>
+
+  </div><!-- end testi-grid -->
+</section>
+
+<!-- ══════════════════════════════════════════════ PAGE 3 · CONTACT -->
+<section id="contact">
+  <span class="section-eyebrow">Start the Conversation</span>
+  <h2 class="section-title">Your Confidential <em style="color:var(--gold)">Search Begins Here</em></h2>
+  <span class="gold-line"></span>
+  <div class="contact-wrapper">
+    <p class="contact-intro">
+      Whether you are an executive exploring your next move or an organisation seeking transformational
+      leadership talent, every engagement at TalentMovesHQ begins with a private, no-obligation conversation.
+      Complete the form below and Christine will personally reach out to begin the dialogue.
+      <strong style="color:var(--txt)">All enquiries are treated with complete confidentiality.</strong>
+    </p>
+
+    <form class="contact-form" id="contactForm" onsubmit="sendEmail(event)">
+
+      <!-- ── Web3Forms: paste your access key here ─────────────────── -->
+      <input type="hidden" name="access_key"  value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="subject"     value="New Executive Enquiry – TalentMovesHQ" />
+      <input type="hidden" name="from_name"   value="TalentMovesHQ Website" />
+      <input type="hidden" name="redirect"    value="false" />
+      <!-- ─────────────────────────────────────────────────────────── -->
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name *</label>
+          <input type="text" id="fname" name="First Name" placeholder="Your first name" required />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name *</label>
+          <input type="text" id="lname" name="Last Name" placeholder="Your last name" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="Email Address" placeholder="Your professional email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="Phone Number" placeholder="Your phone number" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="current-title">Current Title</label>
+          <input type="text" id="current-title" name="Current Title" placeholder="e.g. SVP Operations" />
+        </div>
+        <div class="form-group">
+          <label for="company">Current Company</label>
+          <input type="text" id="company" name="Current Company" placeholder="Organisation name (optional)" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="enquiry-type">I Am Enquiring As *</label>
+        <select id="enquiry-type" name="Enquiry Type" required>
+          <option value="" disabled selected>Select enquiry type</option>
+          <option value="Executive Candidate">An Executive Candidate Exploring Opportunities</option>
+          <option value="Hiring Organisation">A Hiring Organisation Seeking Talent</option>
+          <option value="Both">Both , Candidate &amp; Potential Client Organisation</option>
+          <option value="General">General Enquiry</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="level">Executive Level</label>
+        <select id="level" name="Executive Level">
+          <option value="" disabled selected>Select your level</option>
+          <option>C-Suite (CEO, COO, CFO, CTO, CMO, CHRO, etc.)</option>
+          <option>EVP / SVP (Executive / Senior Vice President)</option>
+          <option>VP (Vice President)</option>
+          <option>Director</option>
+          <option>Managing Director / General Manager</option>
+          <option>Board Director</option>
+          <option>Other Senior Leadership</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="industry">Industry</label>
+        <select id="industry" name="Industry">
+          <option value="" disabled selected>Select your industry</option>
+          <option>Apparel &amp; Fashion</option>
+          <option>Consumer Packaged Goods (CPG)</option>
+          <option>Technology &amp; SaaS</option>
+          <option>Cybersecurity</option>
+          <option>Engineering &amp; Manufacturing</option>
+          <option>Financial Services</option>
+          <option>Healthcare &amp; Life Sciences</option>
+          <option>Retail &amp; E-Commerce</option>
+          <option>Marketing &amp; Advertising</option>
+          <option>Media &amp; Entertainment</option>
+          <option>Logistics &amp; Supply Chain</option>
+          <option>Private Equity / Investment</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Tell Us About Your Search or Situation *</label>
+        <textarea id="message" name="Message" placeholder="Please share any relevant context about what you're looking for, your timeline, or any questions you have. All information is held in strict confidence." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="how-heard">How Did You Hear About Us?</label>
+        <select id="how-heard" name="How Heard">
+          <option value="" disabled selected>Select an option</option>
+          <option>LinkedIn</option>
+          <option>Referral from a Colleague</option>
+          <option>Web Search</option>
+          <option>Previous Candidate / Client</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-submit-wrap">
+        <button type="submit" class="btn-primary" id="submitBtn">Submit Confidential Enquiry</button>
+        <p class="form-note">
+          🔒 &nbsp;Your information is completely confidential and will be shared with no third parties.
+          Christine personally reviews every enquiry within 24–48 business hours.
+        </p>
+      </div>
+    </form>
+
+    <div class="contact-info-strip">
+      <div class="contact-info-item">
+        <div class="contact-info-label">Response Time</div>
+        <div class="contact-info-val">Within 24–48 Business Hours</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Confidentiality</div>
+        <div class="contact-info-val">100% Guaranteed</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Initial Consultation</div>
+        <div class="contact-info-val">No Obligation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-brand">TalentMovesHQ</div>
+  <p class="footer-tagline">Executive Recruiter Dedicated to Empowering Top Talent For Confidential Roles</p>
+  <div class="footer-gold-line"></div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Connect</a>
+  </div>
+  <p class="footer-copy">
+    &copy; 2025 TalentMovesHQ · All Rights Reserved ·
+    All engagements are conducted under strict confidentiality protocols.
+  </p>
+</footer>
+
+<!-- ══════════════════════════════════════════════ SCRIPTS -->
+<script>
+// ── Mobile menu ───────────────────────────────────────────────────────
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── Scroll fade-in ────────────────────────────────────────────────────
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+// ── Active nav highlight ──────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// ── Stat counter animation ────────────────────────────────────────────
+function animateCounter(el) {
+  const raw    = el.dataset.target;          // e.g. "500+", "100%", "15+"
+  const suffix = raw.replace(/[0-9]/g, ''); // "+", "%", etc.
+  const target = parseInt(raw);
+  const dur    = 1800;                       // ms
+  const start  = performance.now();
+  function step(now) {
+    const p    = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);   // ease-out cubic
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = raw; // snap to exact final value
+  }
+  requestAnimationFrame(step);
+}
+
+// Threshold 0.15: triggers as soon as ~15% of each stat is visible.
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = '1';
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.hero-stat-num[data-target]').forEach(el => statObserver.observe(el));
+
+// Fallback: fire immediately for counters already visible on page load.
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.hero-stat-num[data-target]').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0 && !el.dataset.counted) {
+      el.dataset.counted = '1';
+      animateCounter(el);
+    }
+  });
+});
+
+// ── Web3Forms submission ──────────────────────────────────────────────
+async function sendEmail(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const btn  = document.getElementById('submitBtn');
+
+  btn.textContent = 'Sending…';
+  btn.disabled    = true;
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method : 'POST',
+      body   : new FormData(form)
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      btn.textContent      = '✓ Enquiry Sent!';
+      btn.style.background = '#2A7A4A';
+      form.reset();
+      setTimeout(() => {
+        btn.textContent      = 'Submit Confidential Enquiry';
+        btn.style.background = '';
+        btn.disabled         = false;
+      }, 4000);
+    } else {
+      throw new Error(result.message || 'Submission failed');
+    }
+  } catch (err) {
+    console.error('Web3Forms error:', err);
+    btn.textContent      = 'Error — Please Retry';
+    btn.style.background = '#9B2335';
+    btn.disabled         = false;
+    setTimeout(() => {
+      btn.textContent      = 'Submit Confidential Enquiry';
+      btn.style.background = '';
+    }, 3500);
+  }
+}
+</script>
+</body>
+</html>
